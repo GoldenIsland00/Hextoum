@@ -1,1 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hextoum — Admin panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0C;--sb:#08080A;--pn:#0D0D10;--hl:rgba(255,255,255,.10);--rl:rgba(255,255,255,.06);--t1:rgba(255,255,255,.9);--t2:rgba(255,255,255,.55);--t3:rgba(255,255,255,.4);--t4:rgba(255,255,255,.35);--ci:#D4FF00;--vi:#8B5CF6;--gr:#4ADE80;--gy:#9CA3AF;--rd:#F87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;background:var(--bg);color:var(--t1);font:400 14px/1.5 'Inter Tight',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.m,.lb,.th,.pill,.nv,.btn{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.18em;font-size:10.5px}
+h1,h2,h3,.sv{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0;font-weight:600}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ci);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none}
+#app{display:flex;min-height:100vh}
+aside{width:248px;flex:none;background:var(--sb);border-right:1px solid var(--hl);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:30}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ci);padding:20px 20px 8px}.brand b{color:var(--t1);letter-spacing:.3em;font:500 12px 'JetBrains Mono';text-transform:uppercase}
+.badge{margin:0 20px 16px;display:inline-block;border:1px solid var(--hl);padding:3px 8px;color:var(--t3);width:max-content;border-radius:4px}
+nav{flex:1;overflow:auto}.cap{padding:16px 20px 6px;border-top:1px solid var(--hl);color:var(--t4);font:400 9.5px 'JetBrains Mono';letter-spacing:.22em;text-transform:uppercase}
+.nv{display:flex;align-items:center;gap:12px;height:40px;padding:0 20px;color:var(--t3);position:relative;width:100%;border:0;background:none;cursor:pointer;text-align:left;transition:color .16s,background .16s}
+.nv:hover{color:rgba(255,255,255,.7);background:rgba(255,255,255,.03)}
+.nv[aria-current=page]{color:var(--ci);background:rgba(212,255,0,.06)}.nv[aria-current=page]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--ci)}
+.usr{border-top:1px solid var(--hl);padding:16px 20px;display:grid;gap:10px}.ub{display:flex;gap:10px;align-items:center;min-width:0}
+.mono{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--hl);color:var(--ci);flex:none;font:500 11px 'JetBrains Mono'}
+.usr a,.usr button{color:var(--t2);background:none;border:0;padding:0;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:28px}.usr a:hover,.usr button:hover{color:#fff}
+.col{flex:1;min-width:0}
+.top{height:56px;border-bottom:1px solid var(--hl);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;background:rgba(10,10,12,.92);z-index:20}
+.top span.e{font-size:12px;color:var(--t3);margin-right:12px}
+#bg{display:none}
+main{max-width:1200px;margin:0 auto;padding:32px}
+.eb{color:var(--t4);display:flex;gap:8px;align-items:center}.eb::before{content:"";width:6px;height:6px;background:var(--vi)}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 24px;flex-wrap:wrap}.ph h1{font-size:26px;margin:8px 0 4px}.ph p{margin:0;color:rgba(255,255,255,.45)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:4px;border:1px solid var(--ci);background:var(--ci);color:#0A0A0C;cursor:pointer;transition:background .16s,color .16s,border-color .16s;white-space:nowrap}
+.btn:hover{background:transparent;color:var(--ci)}.btn.s{background:transparent;color:var(--t1);border-color:rgba(255,255,255,.15)}.btn.s:hover{border-color:rgba(255,255,255,.4)}
+.btn.d{background:transparent;color:var(--rd);border-color:rgba(248,113,113,.4)}.btn.d:hover{background:rgba(248,113,113,.1)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.ib{width:32px;height:32px;display:grid;place-items:center;background:none;border:0;color:var(--t3);cursor:pointer;border-radius:4px}.ib:hover{color:#fff}.ib.d:hover{color:var(--rd)}
+.pn{background:var(--pn);border:1px solid var(--hl)}.pn>.h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--hl)}.pn>.h h2{font-size:18px}
+.stg{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--hl);border:1px solid var(--hl);margin-bottom:24px}.stg div{background:var(--bg);padding:16px}
+.sv{display:block;font-size:28px;font-variant-numeric:tabular-nums;margin-top:6px}.stg small{color:var(--t4);font-size:12px}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.row{display:grid;grid-template-columns:var(--c);gap:12px;align-items:center;min-height:44px;padding:6px 16px;border-top:1px solid var(--rl);font-size:13px;color:var(--t2)}
+.row.th{color:var(--t4);font-size:10px;border-top:0;border-bottom:1px solid var(--hl);min-height:36px;position:sticky;top:56px;background:var(--pn)}
+.row.c{cursor:pointer}.row:not(.th):hover{background:rgba(255,255,255,.02)}
+.row b{color:var(--t1);font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small{display:block;color:var(--t4);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row>*{min-width:0}.ac{display:flex;justify-content:flex-end}
+.pill{--c:var(--gy);display:inline-block;padding:2px 8px;font-size:10px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);border-radius:0;width:max-content}
+.new{--c:var(--ci)}.contacted{--c:var(--vi)}.qualified{--c:var(--gr)}.archived,.hid{--c:var(--gy)}
+select.pill{height:26px;cursor:pointer;appearance:none;padding-right:8px}select.pill option{background:#0D0D10;color:#fff}
+.chip{font:400 10.5px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--hl);padding:2px 6px;margin:0 4px 2px 0;display:inline-block;color:var(--t2)}
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--hl);margin-bottom:16px;flex-wrap:wrap}.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--t3);height:36px;cursor:pointer;transition:border-color .12s,color .12s;margin-bottom:-1px}.tab[aria-selected=true]{color:var(--ci);border-color:var(--ci)}
+.srch{position:relative;margin-bottom:16px;max-width:420px}.srch svg{position:absolute;left:10px;top:10px;color:var(--t3)}.srch input{padding-left:34px}
+input,select:not(.pill),textarea{width:100%;height:36px;background:var(--pn);border:1px solid var(--hl);border-radius:4px;padding:0 10px;font-size:14px;transition:border-color .16s}
+textarea{height:auto;padding:8px 10px;resize:vertical}input::placeholder,textarea::placeholder{color:rgba(255,255,255,.25)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:rgba(212,255,0,.6);box-shadow:0 0 0 1px rgba(212,255,0,.25)}
+.bad{border-color:var(--rd)!important}.er{color:var(--rd);font-size:12px;margin-top:4px}
+.fd{display:block;margin-bottom:16px}.lb{display:flex;justify-content:space-between;color:var(--t4);font-size:10px;margin-bottom:6px}.lb i{font-style:normal;color:rgba(255,255,255,.3);text-transform:none;letter-spacing:0}
+.cd{font:12px/1.6 'JetBrains Mono',monospace!important;background:#050507!important;color:var(--ci)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.sw{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:36px}.sw input{position:absolute;opacity:0;width:36px;height:20px}.sw s{width:36px;height:20px;border:1px solid var(--hl);background:var(--pn);position:relative;border-radius:4px;transition:background .16s}.sw s::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;background:var(--t3);transition:transform .16s,background .16s}
+.sw input:checked+s{background:rgba(212,255,0,.15);border-color:var(--ci)}.sw input:checked+s::after{transform:translateX(16px);background:var(--ci)}.sw input:focus-visible+s{outline:3px solid var(--ci);outline-offset:2px}
+.em{text-align:center;padding:48px 16px;color:var(--t2)}.em svg{width:40px;height:40px;color:var(--t4);stroke-width:1.2}.em h3{font-size:15px;color:var(--t1);margin:12px 0 4px}.em p{margin:0 0 16px}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;animation:fi .2s ease-out}
+#ov.dr{justify-content:flex-end;align-items:stretch}
+@keyframes fi{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.md{background:var(--pn);border:1px solid var(--hl);width:min(560px,100%);max-height:92vh;display:flex;flex-direction:column;animation:up .2s ease-out;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.md.sm{width:min(400px,100%)}.md.dw{width:min(480px,100%);max-height:none;height:100%;clip-path:none;border-width:0 0 0 1px}
+.md>header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--hl)}.md>div{padding:24px;overflow:auto}.md>footer{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:16px 24px;border-top:1px solid var(--hl)}
+.ep{border:1px solid rgba(248,113,113,.4);background:rgba(248,113,113,.08);color:var(--rd);padding:10px 12px;margin-bottom:16px;font-size:13px}
+.msg{border:1px solid var(--hl);padding:16px;font-size:15px;line-height:1.7;white-space:pre-wrap;color:var(--t1)}
+#ts{position:fixed;right:16px;bottom:16px;z-index:70;display:grid;gap:8px}.ts{background:var(--pn);border:1px solid var(--hl);border-left:3px solid var(--ci);padding:10px 14px;min-width:240px;animation:up .2s ease-out}.ts.e{border-left-color:var(--rd)}.ts b{display:block;color:var(--t3);font:500 10.5px 'JetBrains Mono';letter-spacing:.18em;text-transform:uppercase}
+.sp{width:12px;height:12px;border:2px solid var(--hl);border-top-color:var(--ci);border-radius:50%;display:inline-block;animation:r .7s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.cp{display:grid;grid-template-columns:1fr 280px;gap:24px;align-items:start}.cp .pn{padding:24px}.sub{color:var(--ci);margin:24px 0 12px;padding-top:16px;border-top:1px solid var(--hl)}.sub:first-child{margin-top:0;border:0;padding:0}
+.pv{position:sticky;top:80px;padding:20px!important}.pv h3{font-size:22px;line-height:1.05;margin:10px 0}.pv p{color:var(--t2);font-size:13px;margin:0}
+.dot{display:inline-block;width:6px;height:6px;background:var(--ci);margin-left:8px;vertical-align:middle}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:24px;border-top:1px solid var(--hl);padding-top:16px;color:var(--t4)}
+#lg{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(500px 400px at 20% 20%,rgba(212,255,0,.07),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/72px 72px}
+#lg form{width:400px;max-width:100%;background:var(--pn);border:1px solid var(--hl);padding:32px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.iz{border:1px dashed rgba(255,255,255,.15);min-height:96px;display:grid;place-items:center;padding:8px;transition:border-color .16s}.iz.hv{border-color:var(--ci)}.iz img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.dz{background:none;border:0;color:var(--t2);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;height:80px;width:100%;font-size:13px}.dz:hover{color:var(--ci)}.ia{display:flex;gap:8px;margin-top:8px;width:100%}
+@media(max-width:1100px){.cp{grid-template-columns:1fr}.pv{display:none}}
+@media(max-width:900px){.stg{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:767px){aside{position:fixed;left:0;transform:translateX(-100%);transition:transform .2s}aside.o{transform:none}#bg{display:grid}.top{padding:0 12px}.top .e{display:none}main{padding:20px}.hm{display:none!important}.row{grid-template-columns:1fr auto!important}.row.th{display:none}.f2{grid-template-columns:1fr}.md{height:100%;max-height:none;clip-path:none}.md.sm{height:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="lg"><form id="lf" novalidate>
+<div class="brand" style="padding:0 0 8px"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M16 2l12 7v14l-12 7L4 23V9z"/><ellipse cx="16" cy="18" rx="3" ry="4.5" fill="currentColor"/><circle cx="16" cy="12.6" r="1.4" fill="currentColor"/><path d="M12 12l-2-1M20 12l2-1"/></svg><b>Hextoum</b></div>
+<span class="badge m" style="margin:0 0 24px">Admin panel</span>
+<h1 style="font-size:22px">Sign in to the console</h1><p style="color:var(--t3);margin:4px 0 24px">Manage leads, content and site copy.</p>
+<label class="fd"><span class="lb">Email</span><input id="le" type="email" autocomplete="email" placeholder="you@hextoum.com"></label>
+<label class="fd"><span class="lb">Password</span><input id="lp" type="password" autocomplete="current-password"></label>
+<label class="sw" style="margin-bottom:16px"><input type="checkbox" checked><s></s><span class="lb" style="margin:0">Remember me</span></label>
+<div id="lr"></div><button class="btn" style="width:100%;justify-content:center;height:40px" id="lb">Sign in</button>
+<p style="text-align:center;margin:16px 0 0"><button type="button" class="ib" style="width:auto;font-size:13px" onclick="toast('Reset link sent','If the account exists, an email is on its way.')">Forgot your password?</button></p>
+</form></div>
+<div id="app" hidden>
+<aside id="sd"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M16 2l12 7v14l-12 7L4 23V9z"/><ellipse cx="16" cy="18" rx="3" ry="4.5" fill="currentColor"/><circle cx="16" cy="12.6" r="1.4" fill="currentColor"/><path d="M12 12l-2-1M20 12l2-1"/></svg><b>Hextoum</b></div><span class="badge m">Admin panel</span>
+<nav id="nv" aria-label="Admin"></nav>
+<div class="usr"><div class="ub"><span class="mono" id="mo">AD</span><div style="min-width:0"><b style="display:block;font-weight:500">Admin</b><small id="ue" style="color:var(--t3);display:block;overflow:hidden;text-overflow:ellipsis"></small><span class="m" style="font-size:9.5px;color:var(--vi)">admin</span></div></div>
+<a class="m" href="/" target="_blank" rel="noopener">View site <svg class="i" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></a><button class="m" onclick="out()">Sign out</button></div></aside>
+<div class="col"><div class="top"><div style="display:flex;align-items:center;gap:12px"><button class="ib" id="bg" aria-label="Menu" aria-expanded="false" onclick="sd.classList.toggle('o');bg.setAttribute('aria-expanded',sd.classList.contains('o'))"><svg class="i" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><span class="m" id="cur" style="color:var(--t2)"></span></div><div><span class="e" id="ue2"></span><button class="ib" aria-label="Sign out" onclick="out()"><svg class="i" viewBox="0 0 16 16"><path d="M6 2H3v12h3M10 5l3 3-3 3M13 8H6"/></svg></button></div></div>
+<main id="v"></main></div></div>
+<div id="ov" hidden></div><div id="ts" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P={grid:'M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z',inbox:'M2 9l2-6h8l2 6v4H2zM2 9h4l1 2h2l1-2h4',code:'M6 4L2 8l4 4M10 4l4 4-4 4',flow:'M3 3h4v3H3zM9 10h4v3H9zM5 6v2h6v2',steps:'M2 4h12M2 8h8M2 12h4',folder:'M2 4h4l2 2h6v7H2z',quote:'M3 6h4v4H3zM9 6h4v4H9zM5 10c0 2-1 3-2 3',sliders:'M2 5h12M2 11h12M5 3v4M11 9v4',search:'M7 12A5 5 0 107 2a5 5 0 000 10zM14 14l-3-3',pen:'M10 3l3 3-7 7H3v-3z',trash:'M3 4h10M6 4V2h4v2M5 4l1 9h4l1-9',chev:'M6 3l5 5-5 5',inb:'M2 9l2-6h8l2 6v4H2z'};
+const ic=n=>`<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 
+const SEC_META={
+  services:{n:'Services',one:'service',e:'02',d:'Capabilities shown in the public services grid.',tf:'title',pf:'summary',mf:r=>r.tags||'',f:[['title','Title'],['title_nl','Title (NL)'],['summary','Summary','a'],['summary_nl','Summary (NL)','a'],['tags','Tags','t','Comma-separated'],['icon','Icon key','t','code|workflow|gauge|database|bot|shield']]},
+  systems:{n:'Systems',one:'step',e:'03',d:'Steps in the interactive pipeline rail.',tf:'name',pf:'detail',mf:()=>'',f:[['name','Name'],['name_nl','Name (NL)'],['detail','Detail','a'],['detail_nl','Detail (NL)','a'],['code','Code','c']]},
+  studio:{n:'Studio',one:'phase',e:'04',d:'The four phases of how Hextoum works.',tf:'title',pf:'body',mf:r=>r.phase||'',f:[['phase','Phase','t','Timing label'],['phase_nl','Phase (NL)'],['title','Title'],['title_nl','Title (NL)'],['body','Body','a'],['body_nl','Body (NL)','a']]},
+  projects:{n:'Case studies',one:'case study',e:'05',d:'Selected work shown on the public site.',tf:'title',pf:'summary',mf:r=>(r.ml||'')+' '+(r.mv||''),f:[['title','Title'],['title_nl','Title (NL)'],['client','Client'],['client_nl','Client (NL)'],['category','Category'],['category_nl','Category (NL)'],['summary','Summary','a'],['summary_nl','Summary (NL)','a'],['ml','Metric label'],['mv','Metric value'],['url','Link','t','GitHub URL']]},
+  testimonials:{n:'Testimonials',one:'testimonial',e:'06',d:'Quotes shown beside the case studies.',tf:'author',pf:'quote',mf:r=>r.company||'',f:[['quote','Quote','a'],['author','Author'],['role','Role'],['company','Company']]}
+};
+
+let token=localStorage.getItem('hextoum-token')||'';
+let INQ=[],COPY={},contentCache={},R='overview',tab='all',q='',cdirty=false,copyAt='—',last,dirty=false;
+
+async function api(path,opts={}){
+  const headers={'Content-Type':'application/json',...(opts.headers||{})};
+  if(token)headers.Authorization='Bearer '+token;
+  const r=await fetch('/api'+path,{...opts,headers});
+  if(r.status===401){token='';localStorage.removeItem('hextoum-token');showLogin();throw new Error('Unauthorized');}
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(data.error||('HTTP '+r.status));
+  return data;
+}
+
+function toast(t,m,e){const d=document.createElement('div');d.className='ts'+(e?' e':'');d.innerHTML=`<b>${E(t)}</b><span style="font-size:13px">${E(m)}</span>`;$('#ts').append(d);setTimeout(()=>d.remove(),4000)}
+function showLogin(){$('#app').hidden=true;$('#lg').hidden=false}
+function showApp(email){$('#lg').hidden=true;$('#app').hidden=false;$('#ue').textContent=$('#ue2').textContent=email;$('#mo').textContent=(email||'AD').slice(0,2).toUpperCase()}
+
+// auth
+$('#lf').onsubmit=async e=>{
+  e.preventDefault();
+  const em=$('#le'),pw=$('#lp'),b=$('#lb');
+  $('#lr').innerHTML='';[em,pw].forEach(x=>x.classList.remove('bad'));
+  if(!/^\S+@\S+\.\S+$/.test(em.value)||!pw.value){(!/^\S+@\S+\.\S+$/.test(em.value)?em:pw).classList.add('bad');$('#lr').innerHTML='<div class="ep">Enter a valid email and your password.</div>';return}
+  b.disabled=true;b.innerHTML='<span class="sp"></span> Signing in…';
+  try{
+    const data=await api('/login',{method:'POST',body:JSON.stringify({email:em.value,password:pw.value})});
+    token=data.token;localStorage.setItem('hextoum-token',token);
+    showApp(data.email);go(location.hash.slice(1)||'overview');
+  }catch(err){
+    $('#lr').innerHTML=`<div class="ep">${E(err.message)}</div>`;
+  }finally{b.disabled=false;b.textContent='Sign in'}
+};
+
+async function out(){
+  try{await api('/logout',{method:'POST'})}catch(e){}
+  token='';localStorage.removeItem('hextoum-token');
+  $('#app').hidden=true;$('#lg').hidden=false;$('#lp').value='';
+}
+
+// nav
+const NAV=[['OVERVIEW',[['overview','Overview','grid'],['inquiries','Inquiries','inbox']]],['CONTENT',[['services','Services','code'],['systems','Systems','flow'],['studio','Studio','steps'],['projects','Case studies','folder'],['testimonials','Testimonials','quote']]],['SYSTEM',[['copy','Site copy','sliders']]]];
+const NM={overview:'Overview',inquiries:'Inquiries',copy:'Site copy',...Object.fromEntries(Object.entries(SEC_META).map(([k,v])=>[k,v.n]))};
+
+async function go(r){
+  if(!NM[r])r='overview';R=r;
+  try{history.replaceState(null,'','#'+r)}catch(e){}
+  $('#sd').classList.remove('o');$('#bg').setAttribute('aria-expanded','false');
+  $('#nv').innerHTML=NAV.map(([c,a])=>`<div class="cap">${c}</div>`+a.map(([k,l,i])=>`<button class="nv" ${k==R?'aria-current="page"':''} onclick="go('${k}')">${ic(i)}${l}</button>`).join('')).join('');
+  $('#cur').textContent=NM[r];
+  $('#v').innerHTML='<div class="em"><span class="sp"></span><p style="margin-top:12px">Loading…</p></div>';
+  try{
+    if(r==='overview')$('#v').innerHTML=await ov();
+    else if(r==='inquiries')$('#v').innerHTML=await inq();
+    else if(r==='copy')$('#v').innerHTML=await cpy();
+    else $('#v').innerHTML=await sec(r);
+  }catch(err){
+    $('#v').innerHTML=`<div class="em"><h3>Error</h3><p>${E(err.message)}</p></div>`;
+  }
+  window.scrollTo(0,0);
+}
+
+const hd=(e,t,d,a='')=>`<div class="ph"><div><div class="eb m">${e}</div><h1>${t}</h1><p>${d}</p></div>${a}</div>`;
+const rel=iso=>{const m=Math.max(0,Math.floor((Date.now()-new Date(iso).getTime())/60000));return m<60?m+' min ago':m<1440?Math.floor(m/60)+' h ago':Math.floor(m/1440)+' d ago'};
+const pill=s=>`<span class="pill ${s}">${s}</span>`;
+
+async function ov(){
+  const stats=await api('/admin/overview');
+  INQ=await api('/admin/inquiries');
+  const st=[['Total inquiries',stats.totalInquiries,'live'],['New inquiries',stats.newInquiries,'needs a reply'],['Services',stats.services,'live'],['Case studies',stats.projects,'live'],['Testimonials',stats.testimonials,'live']];
+  return hd('01 — Overview','Overview','What is on the site and who wrote in.')+`<div class="stg">${st.map((s,i)=>`<div><span class="lb" style="margin:0">${s[0]}</span><span class="sv" ${i==1?'style="color:var(--ci)"':''}>${s[1]}</span><small>${s[2]}</small></div>`).join('')}</div>
+<div class="two"><section class="pn"><div class="h"><h2>Latest inquiries</h2><a class="m" style="color:var(--ci)" href="#inquiries" onclick="go('inquiries');return false">View all</a></div>${!INQ.length?'<div class="em">'+ic('inbox')+'<h3>No inquiries yet</h3><p>Share the site to start receiving briefs.</p></div>':''}${[...INQ].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5).map(i=>`<div class="row c" style="--c:1fr auto auto" tabindex="0" role="button" onclick="go('inquiries')" onkeydown="if(event.key=='Enter')go('inquiries')"><div><b>${E(i.name)}</b><small>${E(i.company)} · ${E(i.type)}</small></div><span class="m hm" style="font-size:10px;color:var(--t4)">${rel(i.createdAt)}</span>${pill(i.status)}</div>`).join('')}</section>
+<section class="pn"><div class="h"><h2>Publishing status</h2></div>${Object.keys(SEC_META).map(k=>{const n=stats[k]??0;return`<div class="row c" style="--c:1fr auto auto" tabindex="0" role="button" onclick="go('${k}')" onkeydown="if(event.key=='Enter')go('${k}')"><b>${SEC_META[k].n}</b><span class="m" style="font-size:10px;color:var(--t3)">${n} items</span><span style="color:var(--t4)">${ic('chev')}</span></div>`}).join('')}<div class="row c" style="--c:1fr auto auto" tabindex="0" role="button" onclick="go('copy')" onkeydown="if(event.key=='Enter')go('copy')"><b>Site copy</b><span class="m" style="font-size:10px;color:var(--t3)">live</span><span style="color:var(--t4)">${ic('chev')}</span></div></section></div>`;
+}
+
+async function inq(){
+  INQ=await api('/admin/inquiries');
+  const L=INQ.filter(i=>(tab=='all'||i.status==tab)&&(!q||[i.name,i.email,i.company,i.msg].join(' ').toLowerCase().includes(q.toLowerCase())));
+  const cn=s=>s=='all'?INQ.length:INQ.filter(i=>i.status==s).length;
+  return hd('01 — Inquiries','Inquiries','Every brief sent through the contact form.')+`<div class="tabs" role="tablist">${['all','new','contacted','qualified','archived'].map(s=>`<button class="tab m" role="tab" aria-selected="${tab==s}" onclick="tab='${s}';go('inquiries')">${s} ${cn(s)}</button>`).join('')}</div>
+<div class="srch"><span>${ic('search')}</span><input id="sq" aria-label="Search inquiries" placeholder="Search name, email, company, message" value="${E(q)}" oninput="q=this.value;$('#il').innerHTML=ilHtml();">${q?`<button class="m" style="position:absolute;right:8px;top:8px;background:none;border:0;color:var(--t3);cursor:pointer" onclick="q='';go('inquiries')">Clear</button>`:''}</div><section class="pn" id="il">${ilHtml()}</section>`;
+}
+
+function ilHtml(){
+  const L=INQ.filter(i=>(tab=='all'||i.status==tab)&&(!q||[i.name,i.email,i.company,i.msg].join(' ').toLowerCase().includes(q.toLowerCase())));
+  const c='--c:1.4fr 1fr 1fr 1fr 120px 100px 20px';
+  if(!L.length)return`<div class="em">${ic('inbox')}<h3>No inquiries here</h3><p>${q?'Nothing matches that search. Clear it to see all inquiries.':'New briefs from the contact form appear in this list.'}</p></div>`;
+  return`<div class="row th m" style="${c}"><span>Name</span><span class="hm">Company</span><span class="hm">Project</span><span class="hm">Budget</span><span>Status</span><span class="hm">Received</span><span></span></div>`+L.map(i=>`<div class="row c" style="${c}" tabindex="0" role="button" onclick="openI('${i.id}')" onkeydown="if(event.key=='Enter')openI('${i.id}')"><div><b>${E(i.name)}</b><small>${E(i.email)}</small></div><span class="hm">${E(i.company)}</span><span class="hm">${E(i.type)}</span><span class="hm">${E(i.budget)}</span><span onclick="event.stopPropagation()">${selHtml(i)}</span><span class="m hm" style="font-size:10px">${rel(i.createdAt)}</span><span class="hm" style="color:var(--t4)">${ic('chev')}</span></div>`).join('');
+}
+
+const ST=['new','contacted','qualified','archived'];
+function selHtml(i){return`<select class="pill ${i.status}" aria-label="Status for ${E(i.name)}" onchange="setS('${i.id}',this)">${ST.map(s=>`<option ${s==i.status?'selected':''}>${s}</option>`).join('')}</select>`}
+
+async function setS(id,el){
+  const val=el.value;el.disabled=true;el.outerHTML='<span class="sp"></span>';
+  try{await api('/admin/inquiries/'+id,{method:'PATCH',body:JSON.stringify({status:val})});toast('Status updated','Moved to '+val);go(R)}
+  catch(err){toast('Error',err.message,true);go(R)}
+}
+
+function show(h,c=''){last=document.activeElement;const o=$('#ov');o.className=c;o.innerHTML=h;o.hidden=false;o.onclick=e=>{if(e.target==o)tryClose()};const f=o.querySelector('input,textarea,select,button');f&&f.focus()}
+function hide(){const o=$('#ov');o.hidden=true;o.innerHTML='';last&&last.focus&&last.focus()}
+function tryClose(){if(dirty){const f=$('#ov footer');if(f&&!f.querySelector('.dc')){f.insertAdjacentHTML('afterbegin','<span class="dc m" style="margin-right:auto;color:var(--t2)">Discard changes? <button class="btn d" style="height:28px;margin-left:8px" onclick="dirty=false;hide()">Discard</button></span>')}}else hide()}
+addEventListener('keydown',e=>{const o=$('#ov');if(o.hidden)return;if(e.key=='Escape')tryClose();if(e.key=='Tab'){const f=[...o.querySelectorAll('input,select,textarea,button:not([disabled])')];if(!f.length)return;const a=f[0],b=f[f.length-1];if(e.shiftKey&&document.activeElement==a){b.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement==b){a.focus();e.preventDefault()}}});
+function ask(t,name,label,fn){window._d=fn;show(`<div class="md sm" role="alertdialog" aria-label="${t}"><div><h2 style="font-size:18px">${t}</h2><p style="color:var(--t2);margin:12px 0 0"><b style="color:var(--t1)">${E(name)}</b><br>This cannot be undone.</p></div><footer><button class="btn s" onclick="hide()">Cancel</button><button class="btn d" onclick="hide();_d()">${label}</button></footer></div>`)}
+
+function openI(id){
+  const i=INQ.find(x=>x.id==id);if(!i)return;dirty=false;
+  show(`<div class="md dw" role="dialog" aria-label="Inquiry from ${E(i.name)}"><header><h2 style="font-size:18px">${E(i.name)}</h2><button class="ib" aria-label="Close" onclick="hide()">✕</button></header><div>
+<div class="lb"><span>Status</span></div><div style="margin-bottom:20px" onclick="event.stopPropagation()">${selHtml(i).replace('onchange="setS','onchange="hide();setS')}</div>
+${[['Email',i.email],['Company',i.company],['Project type',i.type],['Budget',i.budget],['Received',rel(i.createdAt)]].map(r=>`<div class="lb" style="margin-top:12px"><span>${r[0]}</span></div>${E(r[1])}`).join('')}
+<div class="lb" style="margin-top:20px"><span>Message</span></div><div class="msg">${E(i.msg)}</div></div>
+<footer><button class="btn d" style="margin-right:auto" onclick="ask('Delete this inquiry?','${E(i.name)}','Delete inquiry',async()=>{try{await api('/admin/inquiries/${i.id}',{method:'DELETE'});hide();go('inquiries');toast('Deleted','Inquiry removed')}catch(e){toast('Error',e.message,true)}})">${ic('trash')}Delete</button><a class="btn" href="mailto:${E(i.email)}">Reply by email</a></footer></div>`,'dr');
+}
+
+const pad=n=>String(n).padStart(3,'0');
+
+async function sec(k){
+  const s=SEC_META[k];
+  const data=await api('/admin/content/'+k);
+  contentCache[k]=data;
+  const L=[...data].sort((a,b)=>(a.order||0)-(b.order||0));
+  const c='--c:64px 1fr 1fr 90px 76px';
+  return hd(s.e+' — Content',s.n,s.d,`<button class="btn" onclick="edit('${k}')">New ${s.one}</button>`)+`<p style="color:var(--t4);font-size:13px;margin:-8px 0 16px">Order is set by the number field; lower numbers appear first. Bilingual fields (*_nl) feed the Dutch site.</p><section class="pn">`+(L.length?`<div class="row th m" style="${c}"><span>Order</span><span>Title</span><span class="hm">Meta</span><span class="hm">Visibility</span><span></span></div>`+L.map(r=>`<div class="row" style="${c}"><span class="m" style="font-size:10.5px">${pad(r.order||0)}</span><div style="min-width:0"><b>${E(r[s.tf])}</b><small>${E(r[s.pf])}</small></div><span class="hm">${String(s.mf(r)).split(',').filter(x=>x.trim()).map(x=>`<span class="chip">${E(x.trim())}</span>`).join('')}</span><span class="hm">${r.pub!==false?'':'<span class="pill hid">hidden</span>'}</span><span class="ac"><button class="ib" aria-label="Edit" onclick="edit('${k}','${r.id}')">${ic('pen')}</button><button class="ib d" aria-label="Delete" onclick="ask('Delete this ${s.one}?','${E(r[s.tf])}','Delete ${s.one}',async()=>{try{await api('/admin/content/${k}/${r.id}',{method:'DELETE'});go('${k}');toast('Deleted','${s.n} updated')}catch(e){toast('Error',e.message,true)}})">${ic('trash')}</button></span></div>`).join(''):`<div class="em">${ic('folder')}<h3>No ${s.n.toLowerCase()} yet</h3><p>Add the first one to fill this section of the site.</p><button class="btn" onclick="edit('${k}')">Add your first ${s.one}</button></div>`)+'</section>';
+}
+
+function edit(k,id){
+  const s=SEC_META[k];
+  const list=contentCache[k]||[];
+  const r=id?list.find(x=>x.id==id):{order:((list[list.length-1]?.order||0)+10),pub:true};
+  if(id&&!r){toast('Error','Item not found',true);return}
+  dirty=false;
+  const fld=([n,l,t,h])=>`<label class="fd"><span class="lb">${l}${h?`<i>${h}</i>`:''}</span>${t=='a'?`<textarea name="${n}" rows="3">${E(r[n]||'')}</textarea>`:t=='c'?`<textarea class="cd" name="${n}" rows="3">${E(r[n]||'')}</textarea>`:`<input name="${n}" value="${E(r[n]||'')}">`}<span class="er" hidden>This field is required.</span></label>`;
+  show(`<form class="md" style="${k=='projects'?'width:min(640px,100%)':''}" id="ef" novalidate role="dialog" aria-label="${id?'Edit':'New'} ${s.one}"><header><h2 style="font-size:18px">${id?'Edit':'New'} ${s.one}</h2><button type="button" class="ib" aria-label="Close" onclick="tryClose()">✕</button></header><div><div id="eerr"></div>${s.f.map(fld).join('')}<div class="f2"><label class="fd"><span class="lb">Order</span><input name="order" type="number" value="${r.order||0}"></label><div class="fd"><span class="lb">Visibility</span><label class="sw"><input type="checkbox" name="pub" ${r.pub!==false?'checked':''}><s></s><span style="font-size:13px;color:var(--t2)">Visible on the site</span></label></div></div></div><footer><button type="button" class="btn s" onclick="tryClose()">Cancel</button><button class="btn" id="sv">${id?'Save changes':'Create '+s.one}</button></footer></form>`);
+  const f=$('#ef');f.oninput=()=>dirty=true;
+  f.onsubmit=async e=>{
+    e.preventDefault();
+    const d=new FormData(f);let bad=false;
+    s.f.forEach(([n,,t])=>{if(t==='a'||!t){const el=f.elements[n];if(!el)return;const ok=String(d.get(n)||'').trim();if(['title','name','author','quote','phase'].includes(n)&&!ok){el.classList.add('bad');el.parentElement.querySelector('.er').hidden=false;bad=true}else{el.classList.remove('bad');const er=el.parentElement.querySelector('.er');if(er)er.hidden=true}}});
+    if(bad){$('#eerr').innerHTML='<div class="ep">Fill in the required fields below.</div>';return}
+    $('#eerr').innerHTML='';
+    const body={};s.f.forEach(([n])=>body[n]=String(d.get(n)||'').trim());
+    body.order=+d.get('order')||0;body.pub=d.has('pub');
+    const b=$('#sv');b.disabled=true;b.innerHTML='<span class="sp"></span> Saving…';
+    try{
+      if(id)await api('/admin/content/'+k+'/'+id,{method:'PUT',body:JSON.stringify(body)});
+      else await api('/admin/content/'+k,{method:'POST',body:JSON.stringify(body)});
+      dirty=false;hide();go(k);toast('Saved','Saved — live on the site');
+    }catch(err){toast('Error',err.message,true);b.disabled=false;b.textContent=id?'Save changes':'Create '+s.one}
+  };
+}
+
+async function cpy(){
+  cdirty=false;COPY=await api('/admin/copy');
+  const F=(n,l,t)=>`<label class="fd"><span class="lb">${l}${n=='p'?`<i id="cc">${(COPY.p||'').length} characters</i>`:''}</span>${t=='a'?`<textarea name="${n}" rows="4">${E(COPY[n]||'')}</textarea>`:`<input name="${n}" value="${E(COPY[n]||'')}">`}</label>`;
+  return hd('07 — System','Site copy<span class="dot" id="dd" hidden></span>','The words on the public hero and contact section.')+`<form class="cp" id="cf" oninput="cin()"><div class="pn" style="max-width:760px"><h3 class="sub m" style="font-weight:400">Identity</h3>${F('name','Agency name')}${F('tag','Tagline')}<h3 class="sub m" style="font-weight:400">Hero</h3>${F('h','Headline')}${F('p','Paragraph','a')}<h3 class="sub m" style="font-weight:400">Contact</h3><div class="f2">${F('mail','Email')}${F('tel','Phone')}${F('loc','Location')}${F('av','Availability')}${F('ig','Instagram')}${F('gh','GitHub')}</div>
+<div class="bar m"><span id="la" style="font-size:10px">${copyAt}</span><span><span id="un" class="m" style="color:var(--ci);margin-right:12px" hidden>Unsaved changes</span><button type="button" class="btn" onclick="saveC()">Save copy</button></span></div></div>
+<div class="pn pv"><span class="lb">Live preview</span><div class="eb m" style="color:var(--t3)" id="p1">${E(COPY.tag||'')}</div><h3 id="p2">${E(COPY.h||'')}</h3><p id="p3">${E(COPY.p||'')}</p></div></form>`;
+}
+function cin(){const d=new FormData($('#cf'));for(const[k,v]of d)COPY[k]=v;$('#p1').textContent=COPY.tag;$('#p2').textContent=COPY.h;$('#p3').textContent=COPY.p;const cc=$('#cc');if(cc)cc.textContent=(COPY.p||'').length+' characters';$('#dd').hidden=$('#un').hidden=false;cdirty=true}
+async function saveC(){
+  try{COPY=await api('/admin/copy',{method:'PUT',body:JSON.stringify(COPY)});cdirty=false;copyAt='Last updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('#dd').hidden=$('#un').hidden=true;$('#la').textContent=copyAt;toast('Saved','Saved — live on the site')}
+  catch(e){toast('Error',e.message,true)}
+}
+
+// boot
+(async()=>{
+  if(token){
+    try{const me=await api('/me');showApp(me.email);go(location.hash.slice(1)||'overview')}
+    catch(e){showLogin()}
+  }else showLogin();
+})();
+</script></body></html>

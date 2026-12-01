@@ -1,1 +1,285 @@
-
+{
+  "copy": {
+    "name": "Hextoum",
+    "tag": "Software · Automation · Systems",
+    "h": "We build systems that run themselves.",
+    "p": "Hextoum is a programming and automation studio for early-stage teams. We build the product, the pipelines and the admin panel behind it — so two founders can run what normally takes ten people.",
+    "mail": "liam.taghizadeh@gmail.com",
+    "tel": "+9925736498",
+    "loc": "Remote worldwide",
+    "av": "2 build slots open for Q1",
+    "ig": "hextroum.agancy",
+    "gh": "https://github.com/GoldenIsland00"
+  },
+  "services": [
+    {
+      "id": "s1",
+      "order": 10,
+      "pub": true,
+      "title": "Custom software",
+      "title_nl": "Custom software",
+      "summary": "Your first version, built properly. A web app or internal tool shaped around your workflow — not a template with your logo on it.",
+      "summary_nl": "Je eerste versie, goed gebouwd. Een webapp of interne tool gevormd rond je workflow — geen template met jouw logo erop.",
+      "tags": "Python, Django, JavaScript",
+      "icon": "code"
+    },
+    {
+      "id": "s2",
+      "order": 20,
+      "pub": true,
+      "title": "Automation systems",
+      "title_nl": "Automatiseringssystemen",
+      "summary": "Onboarding, billing, reporting and handoffs run themselves, so you can grow the customer count without growing the team.",
+      "summary_nl": "Onboarding, facturatie, rapportage en overdrachten draaien vanzelf, zodat je het klantenaantal kunt laten groeien zonder het team te laten groeien.",
+      "tags": "Python, Webhooks, Cron",
+      "icon": "workflow"
+    },
+    {
+      "id": "s3",
+      "order": 30,
+      "pub": true,
+      "title": "Admin panels",
+      "title_nl": "Adminpanels",
+      "summary": "The back office you would otherwise build after your next round: fast tables, real permissions, clean exports, zero clutter.",
+      "summary_nl": "De backoffice die je anders na je volgende ronde zou bouwen: snelle tabellen, echte rechten, schone exports, nul rommel.",
+      "tags": "Django, Dashboards, Roles",
+      "icon": "gauge"
+    },
+    {
+      "id": "s4",
+      "order": 40,
+      "pub": true,
+      "title": "Data pipelines",
+      "title_nl": "Data pipelines",
+      "summary": "One source of truth across the tools you already pay for, so your metrics stop disagreeing with each other in board meetings.",
+      "summary_nl": "Eén bron van waarheid over de tools die je al betaalt, zodat je metrics niet meer met elkaar ruzie maken in boardmeetings.",
+      "tags": "ETL, Sync, Warehouse",
+      "icon": "database"
+    },
+    {
+      "id": "s5",
+      "order": 50,
+      "pub": true,
+      "title": "AI workflows",
+      "title_nl": "AI-workflows",
+      "summary": "Models doing the repeatable thinking — triage, extraction, summarising — with a human approving anything that matters.",
+      "summary_nl": "Modellen die het herhaalbare denken doen — triage, extractie, samenvatten — met een mens die goedkeurt wat ertoe doet.",
+      "tags": "LLM, Triage, Agents",
+      "icon": "bot"
+    },
+    {
+      "id": "s6",
+      "order": 60,
+      "pub": true,
+      "title": "Care & scale",
+      "title_nl": "Care & scale",
+      "summary": "Monitoring, upgrades and small improvements every month, so the system keeps up with your growth without you hiring for it.",
+      "summary_nl": "Monitoring, upgrades en kleine verbeteringen elke maand, zodat het systeem met je groei meegaat zonder dat je ervoor hoeft te huren.",
+      "tags": "Monitoring, SLA, Iteration",
+      "icon": "shield"
+    }
+  ],
+  "systems": [
+    {
+      "id": "p1",
+      "order": 10,
+      "pub": true,
+      "name": "Trigger",
+      "name_nl": "Trigger",
+      "detail": "A lead, invoice, form or webhook hits the endpoint.",
+      "detail_nl": "Een lead, factuur, formulier of webhook raakt het endpoint.",
+      "code": "router.post(\"/lead\", handler)"
+    },
+    {
+      "id": "p2",
+      "order": 20,
+      "pub": true,
+      "name": "Validate",
+      "name_nl": "Valideren",
+      "detail": "Schema rules reject bad data before it spreads.",
+      "detail_nl": "Schema-regels weigeren slechte data voordat het zich verspreidt.",
+      "code": "const lead = schema.parse(body)"
+    },
+    {
+      "id": "p3",
+      "order": 30,
+      "pub": true,
+      "name": "Transform",
+      "name_nl": "Transformeren",
+      "detail": "Mapped, enriched and deduplicated in a single pass.",
+      "detail_nl": "Gemapt, verrijkt en gededupliceerd in één doorgang.",
+      "code": "const clean = normalise(lead, source)"
+    },
+    {
+      "id": "p4",
+      "order": 40,
+      "pub": true,
+      "name": "Sync",
+      "name_nl": "Sync",
+      "detail": "Written to your CRM, sheet and database together.",
+      "detail_nl": "Tegelijk geschreven naar je CRM, sheet en database.",
+      "code": "await Promise.all([crm, sheet].map(write))"
+    },
+    {
+      "id": "p5",
+      "order": 50,
+      "pub": true,
+      "name": "Notify",
+      "name_nl": "Notify",
+      "detail": "The right person hears about it in seconds, not days.",
+      "detail_nl": "De juiste persoon hoort het in seconden, niet in dagen.",
+      "code": "await notify(\"#ops\", { lead: clean })"
+    }
+  ],
+  "studio": [
+    {
+      "id": "t1",
+      "order": 10,
+      "pub": true,
+      "phase": "Week 1",
+      "phase_nl": "Week 1",
+      "title": "Diagnose",
+      "title_nl": "Diagnose",
+      "body": "We sit inside your current process, map every handoff and find where the hours actually leak.",
+      "body_nl": "We gaan in je huidige proces zitten, mappen elke overdracht en vinden waar de uren echt lekken."
+    },
+    {
+      "id": "t2",
+      "order": 20,
+      "pub": true,
+      "phase": "Week 2",
+      "phase_nl": "Week 2",
+      "title": "Architect",
+      "title_nl": "Architectuur",
+      "body": "One page: data model, integrations, admin screens and the automations that tie them together.",
+      "body_nl": "Eén pagina: datamodel, integraties, adminschermen en de automatiseringen die ze verbinden."
+    },
+    {
+      "id": "t3",
+      "order": 30,
+      "pub": true,
+      "phase": "Weeks 3–6",
+      "phase_nl": "Weken 3–6",
+      "title": "Build",
+      "title_nl": "Bouwen",
+      "body": "Working software in short loops. You review it in the browser every week, not at the end.",
+      "body_nl": "Werkende software in korte loops. Je reviewt het elke week in de browser, niet aan het eind."
+    },
+    {
+      "id": "t4",
+      "order": 40,
+      "pub": true,
+      "phase": "Ongoing",
+      "phase_nl": "Doorlopend",
+      "title": "Automate & scale",
+      "title_nl": "Automatiseren & schalen",
+      "body": "We switch the manual work off, watch the numbers, then keep tightening the system.",
+      "body_nl": "We zetten het handmatige werk uit, kijken naar de cijfers en blijven het systeem aanscherpen."
+    }
+  ],
+  "projects": [
+    {
+      "id": "w1",
+      "order": 10,
+      "pub": true,
+      "title": "CMS Manager",
+      "title_nl": "CMS Manager",
+      "client": "Own product · open source",
+      "client_nl": "Eigen product · open source",
+      "category": "Django CMS",
+      "category_nl": "Django CMS",
+      "summary": "Bilingual (Persian/English) CMS for product catalogs: multi-image upload with drag-and-drop ordering, automatic QR codes and a dark/light theme.",
+      "summary_nl": "Tweetalige (Perzisch/Engels) CMS voor productcatalogi: multi-image upload met drag-and-drop sortering, automatische QR-codes en dark/light theme.",
+      "ml": "Stack",
+      "mv": "Python · Django",
+      "url": "https://github.com/GoldenIsland00/CMS_manager_Django",
+      "cover": ""
+    },
+    {
+      "id": "w2",
+      "order": 20,
+      "pub": true,
+      "title": "DormHub Manager",
+      "title_nl": "DormHub Manager",
+      "client": "Own product · open source",
+      "client_nl": "Eigen product · open source",
+      "category": "Management system",
+      "category_nl": "Managementsysteem",
+      "summary": "A management system for a university dormitory and its cafeteria.",
+      "summary_nl": "Een managementsysteem voor een universiteitscampus en de kantine.",
+      "ml": "Stack",
+      "mv": "HTML",
+      "url": "https://github.com/GoldenIsland00/DormHub_Manager",
+      "cover": ""
+    },
+    {
+      "id": "w3",
+      "order": 30,
+      "pub": true,
+      "title": "Django Blog",
+      "title_nl": "Django Blog",
+      "client": "Own product · open source",
+      "client_nl": "Eigen product · open source",
+      "category": "Bilingual blog",
+      "category_nl": "Tweetalige blog",
+      "summary": "Persian/English blog with dark/light theme, full authentication with profiles and avatars, CKEditor, threaded comments, full-text search, categories and tags.",
+      "summary_nl": "Perzisch/Engelse blog met dark/light theme, volledige authenticatie met profielen en avatars, CKEditor, geneste comments, full-text search, categorieën en tags.",
+      "ml": "Stack",
+      "mv": "Python · Django",
+      "url": "https://github.com/GoldenIsland00/Django-Blog",
+      "cover": ""
+    },
+    {
+      "id": "w4",
+      "order": 40,
+      "pub": true,
+      "title": "Tasks Manager",
+      "title_nl": "Tasks Manager",
+      "client": "Own product · open source",
+      "client_nl": "Eigen product · open source",
+      "category": "Productivity app",
+      "category_nl": "Productiviteitsapp",
+      "summary": "A task manager for keeping work organised.",
+      "summary_nl": "Een takenmanager om werk georganiseerd te houden.",
+      "ml": "Stack",
+      "mv": "HTML",
+      "url": "https://github.com/GoldenIsland00/tasks_manager",
+      "cover": ""
+    },
+    {
+      "id": "w5",
+      "order": 50,
+      "pub": true,
+      "title": "Petrix City",
+      "title_nl": "Petrix City",
+      "client": "Own product · open source",
+      "client_nl": "Eigen product · open source",
+      "category": "Community platform",
+      "category_nl": "Communityplatform",
+      "summary": "A community forum for programmers.",
+      "summary_nl": "Een communityforum voor programmeurs.",
+      "ml": "Stack",
+      "mv": "HTML",
+      "url": "https://github.com/GoldenIsland00/petrix_city",
+      "cover": ""
+    },
+    {
+      "id": "w6",
+      "order": 60,
+      "pub": true,
+      "title": "All repositories",
+      "title_nl": "Alle repositories",
+      "client": "GitHub profile",
+      "client_nl": "GitHub-profiel",
+      "category": "Open source",
+      "category_nl": "Open source",
+      "summary": "Everything else, including smaller tools and experiments.",
+      "summary_nl": "Alles andere, inclusief kleinere tools en experimenten.",
+      "ml": "Repositories",
+      "mv": "11",
+      "url": "https://github.com/GoldenIsland00",
+      "cover": ""
+    }
+  ],
+  "testimonials": []
+}

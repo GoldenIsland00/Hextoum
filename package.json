@@ -1,0 +1,19 @@
+{
+  "name": "hextoum",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hextoum — Software · Automation · Systems. Pre-rendered bilingual (EN/NL) site for Cloudflare Workers.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "admin": "node admin-local/server.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

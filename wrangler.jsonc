@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hextoum",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // Only /api/* runs the Worker; pages are served straight from the CDN (free + fastest).
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+
+  // Optional: store contact briefs in KV. Create it with `npx wrangler kv namespace create INQUIRIES`,
+  // paste the id here and uncomment (remember the comma after observability above).
+  // "kv_namespaces": [{ "binding": "INQUIRIES", "id": "PASTE_ID_HERE" }]
+}

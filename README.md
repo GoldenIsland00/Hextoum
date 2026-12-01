@@ -1,67 +1,72 @@
+```markdown
 # Hextoum
 
-Pre-rendered bilingual (EN `/`, NL `/nl/`) marketing site for **Cloudflare Workers** (static assets + one tiny API route).
-Zero runtime dependencies; `wrangler` is the only dev dependency.
+سایت معرفی خدمات **Hextoum** — ساخت نرم‌افزار سفارشی، سیستم‌های اتوماسیون و پنل ادمین برای تیم‌های early-stage.
 
-## Deploy (first build works with no extra setup)
+- دو زبانه (انگلیسی + هلندی)
+- کاملاً Pre-rendered
+- آماده برای Cloudflare Workers
+- بهینه‌شده برای SEO و سرعت
 
-1. Push this folder to GitHub/GitLab.
-2. Cloudflare dashboard → **Workers & Pages → Create → Import a repository**.
-3. Build settings:
-   - **Build command:** `npm run build`
-   - **Deploy command:** `npx wrangler deploy` (default)
-   - **Build variable (recommended):** `SITE_URL` = `https://your-domain.com` (no trailing slash)
-4. Deploy. Then add your custom domain under **Settings → Domains & Routes**.
+---
 
-`SITE_URL` drives canonical links, hreflang, sitemap, Open Graph and JSON-LD. Wrong domain = wrong SEO, so set it
-(or edit `site.config.json`).
-
-## What the build does (`scripts/build.mjs`)
-
-- Renders `/index.html` (EN) and `/nl/index.html` (NL) from `data/content.json` + `src/translations.json`:
-  all copy is real HTML, no client-side rendering, no flash of empty sections.
-- SEO: unique `<title>`/description per language, canonical, hreflang (`en`, `nl`, `x-default`), Open Graph + Twitter
-  cards (`public/og-image.png`), rich JSON-LD (`ProfessionalService` + `Organization`, `WebSite`, `WebPage`,
-  `FAQPage`, `BreadcrumbList`, service catalog with offers, founder `Person`), `sitemap.xml` with alternates +
-  priority/changefreq, `robots.txt` (blocks `/api/`), `llms.txt` for AI crawlers, custom `404.html` (noindex),
-  semantic headings, skip link.
-- Performance/security: inline CSS, one hashed deferred JS file, non-blocking Google Fonts, immutable caching for
-  `/assets/*`, CSP (inline boot script is allow-listed by hash), HSTS, nosniff, frame denial.
-- Fails the build on: missing translations, broken `#anchors`, empty sections, ≠1 `<h1>`, long title/description.
-
-## Editing content
-
-- Text: `src/translations.json` (en/nl). Services, systems, studio steps, projects, contact details: `data/content.json`.
-- Or run the local admin: `ADMIN_EMAIL=you@example.com ADMIN_PASSWORD="long passphrase" npm run admin`
-  → http://localhost:3000/admin. It edits `data/content.json`; commit + push to redeploy.
-  It is local-only (binds to 127.0.0.1) and is **not** deployed.
-
-## Contact form
-
-`POST /api/contact` runs in `worker/index.js` (validation, honeypot, same-origin check).
-Until you configure a destination it answers 503 and the browser falls back to opening the visitor's email app,
-so the form is never broken. Enable one or both:
-
-- **KV storage:** `npx wrangler kv namespace create INQUIRIES`, paste the id into `wrangler.jsonc`
-  (`kv_namespaces`), redeploy. Briefs are kept 1 year. Read them with `npx wrangler kv key list --binding INQUIRIES`.
-- **Webhook (Slack/Discord/n8n/Make…):** dashboard → Worker → Settings → Variables and Secrets →
-  add secret `CONTACT_WEBHOOK_URL`.
-
-Add a Cloudflare **WAF rate-limiting rule** on `/api/contact` (Security → WAF) for spam protection.
-
-## Local development
+## اجرا روی سیستم خودت
 
 ```bash
 npm install
-npm run dev      # build + wrangler dev on http://localhost:8787
-npm run build    # just regenerate dist/
+npm run dev
 ```
 
-## After launch
+سایت روی این آدرس باز می‌شود:  
+**http://localhost:8787**
 
-- Add the domain in **Google Search Console** and submit `https://your-domain.com/sitemap.xml`.
-- Also add the site to **Bing Webmaster Tools** (optional but recommended).
-- Redirect `www` → apex with a Cloudflare Redirect Rule (and keep only one version as canonical).
-- Test structured data with [Rich Results Test](https://search.google.com/test/rich-results) and performance with PageSpeed Insights.
-- Verify `llms.txt` is reachable at `/llms.txt`.
-- Optional: add a Cloudflare WAF rate-limit rule on `/api/contact`.
+---
+
+## دستورات مهم
+
+| دستور | کار |
+|-------|-----|
+| `npm run dev` | بیلد + اجرای محلی |
+| `npm run build` | فقط بیلد |
+| `npm run deploy` | بیلد + دیپلوی به کلودفلر |
+| `npm run admin` | پنل ادمین محلی |
+
+---
+
+## پنل ادمین (محلی)
+
+```bash
+ADMIN_EMAIL=you@example.com ADMIN_PASSWORD="پسورد-قوی" npm run admin
+```
+
+سپس برو به:  
+**http://localhost:3000/admin**
+
+---
+
+## ساختار پروژه
+
+```
+hextoum-cf/
+├── data/content.json       # محتوا
+├── src/                    # قالب، ترجمه، استایل، SEO
+├── scripts/build.mjs       # بیلدر سایت
+├── worker/                 # API فرم تماس
+├── admin-local/            # پنل ادمین محلی
+└── wrangler.jsonc          # تنظیمات کلودفلر
+```
+
+---
+
+## دیپلوی روی Cloudflare
+
+1. پروژه را روی گیت‌هاب پوش کن
+2. در کلودفلر یک Worker بساز و ریپو را وصل کن
+3. Build command: `npm run build`
+4. متغیر محیطی `SITE_URL` را روی دامنه واقعی‌ات تنظیم کن
+
+---
+
+
+Private — All rights reserved.
+```

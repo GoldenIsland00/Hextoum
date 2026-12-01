@@ -1,0 +1,235 @@
+<div id="top"></div>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<nav id="nav"><div class="wrap nb">
+<a class="brand" href="{{HOME}}" aria-label="Hextoum"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 2l15 9v18l-15 9L5 29V11z"/><ellipse cx="14.5" cy="15" rx="5" ry="3" transform="rotate(-30 14.5 15)" fill="currentColor" fill-opacity=".25"/><ellipse cx="25.5" cy="15" rx="5" ry="3" transform="rotate(30 25.5 15)" fill="currentColor" fill-opacity=".25"/><ellipse cx="20" cy="23.5" rx="4" ry="6" fill="currentColor" fill-opacity=".9" stroke="none"/><path d="M16.5 22.5h7M16.5 25.5h7" stroke="#0A0A0C"/><circle cx="20" cy="16.5" r="2.2" fill="currentColor"/><path d="M19 15l-2-3M21 15l2-3"/></svg><b>Hextoum</b></a>
+<button id="burger" aria-expanded="false" aria-controls="lk" aria-label="Menu">☰</button>
+<div class="links" id="lk">
+  <a class="l mono" href="#services" data-i18n="nav.services">Services</a>
+  <a class="l mono" href="#systems" data-i18n="nav.systems">Systems</a>
+  <a class="l mono" href="#work" data-i18n="nav.work">Work</a>
+  <a class="l mono" href="#pricing" data-i18n="nav.pricing">Pricing</a>
+  <a class="l mono" href="#about" data-i18n="nav.about">About</a>
+  <a class="btn" href="#contact" data-i18n="nav.cta">Start a project</a>
+  {{LANG_SWITCH}}
+</div>
+</div></nav>
+<main id="main">
+<header class="hx"><div class="wrap hg">
+<div>
+<div class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Software · Automation · Systems</span></div>
+<h1 data-i18n-html="hero.title">We build systems that <em>run themselves.</em></h1>
+<p class="lead" data-i18n="hero.lead">Hextoum is a programming and automation studio for early-stage teams. We build the product, the pipelines and the admin panel behind it — so two founders can run what normally takes ten people.</p>
+<div class="row" style="margin:0 0 48px">
+  <a class="btn" href="#contact"><span data-i18n="hero.cta1">Start a project</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
+  <a class="btn ghost" href="#systems"><span data-i18n="hero.cta2">See the systems</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l8 8M12 5.5V12H5.5"/></svg></a>
+</div>
+<div class="hstats">
+  <div><b>5</b><span data-i18n="hero.stat1">systems built</span></div>
+  <div><b>11</b><span data-i18n="hero.stat2">public repositories</span></div>
+  <div><b>2</b><span data-i18n="hero.stat3">bilingual FA / EN builds</span></div>
+</div>
+</div>
+<div>
+<div class="frame"><div class="fh"><span data-i18n="hero.live">live lattice</span><span class="on"><i></i><span data-i18n="hero.online">online</span></span></div><canvas id="lat" aria-hidden="true"></canvas></div>
+<pre class="code" aria-label="Example pipeline code"><span class="c0">// hextoum/pipeline.js</span>
+<span class="kv">export async function</span> <span class="kf">onLead</span>(body) {
+  <span class="kv">const</span> lead = <span class="ky">schema</span>.<span class="ky">parse</span>(body);
+  <span class="kv">await</span> <span class="ky">sync</span>(lead);
+  <span class="kv">await</span> <span class="ky">notify</span>(<span class="ks">"new.lead"</span>, lead);
+}
+<span class="ky">✓ pipeline complete · 142ms</span></pre>
+</div></div></header>
+
+<section id="services"><div class="wrap rv">
+<div class="eyebrow"><span class="dot"></span><span data-i18n="services.eyebrow">01 — Capabilities</span></div>
+<h2 data-i18n="services.title">Six things we build and keep running.</h2>
+<div class="grid g3 cham" id="sv">{{SERVICES}}</div></div></section>
+
+<section id="systems"><div class="wrap rv">
+<div class="eyebrow"><span class="dot v"></span><span data-i18n="systems.eyebrow">02 — Logic in motion</span></div>
+<h2 data-i18n="systems.title">Automation you can watch happen.</h2>
+<p class="lead" data-i18n="systems.lead">Every pipeline we ship is observable. You see each step, its inputs, its timing and exactly where it stopped — so a failure is a five minute fix, not a mystery.</p>
+<div class="sys"><div>{{PIPELINE}}</div>
+<aside class="bp cham">
+  <div class="eyebrow"><span class="dot v"></span><span data-i18n="systems.blueprint">The admin blueprint</span></div>
+  <h3 style="font-size:26px;margin-top:14px" data-i18n="systems.blueprintTitle">A control room built for the people doing the work.</h3>
+  <ul>
+    <li data-i18n="systems.b1">Role-based access, down to the field</li>
+    <li data-i18n="systems.b2">Live tables with filters, exports and bulk actions</li>
+    <li data-i18n="systems.b3">A full audit trail of every change</li>
+    <li data-i18n="systems.b4">Every automation visible, retryable and pausable</li>
+  </ul>
+  <a class="btn ghost" href="#contact" data-i18n="systems.demo">See a demo panel</a>
+</aside></div></div></section>
+
+<section id="studio"><div class="wrap rv">
+<div class="eyebrow"><span class="dot"></span><span data-i18n="studio.eyebrow">03 — How we work</span></div>
+<h2 data-i18n="studio.title">From messy brief to a running system.</h2>
+<div class="grid g4 cham" id="st">{{STUDIO}}</div></div></section>
+
+<section id="work" class="work"><div class="wrap rv">
+<div class="eyebrow"><span class="dot"></span><span data-i18n="work.eyebrow">Selected work</span></div>
+<h2 data-i18n="work.title">Systems we have built.</h2>
+<div class="grid g3 cham" id="wk">{{WORK}}</div>
+</div></section>
+
+<section id="pricing" class="pk"><div class="wrap rv">
+<div class="eyebrow"><span class="dot"></span><span data-i18n="pricing.eyebrow">Packages</span></div>
+<h2 data-i18n="pricing.title">Fixed scope. Fixed price.</h2>
+<p class="lead" data-i18n="pricing.lead">Every project starts with a written scope and a fixed price, agreed before any work begins. No hourly surprises.</p>
+<div class="grid g3 cham">
+<article class="card"><span class="idx mono">A</span>
+  <h3 data-i18n="pricing.a.title">Admin panel</h3>
+  <p data-i18n="pricing.a.desc">A back office your team can use on day one.</p>
+  <ul>
+    <li data-i18n="pricing.a.1">Python / Django backend</li>
+    <li data-i18n="pricing.a.2">Role-based access and audit trail</li>
+    <li data-i18n="pricing.a.3">Filterable tables and exports</li>
+    <li data-i18n="pricing.a.4">Deployed, with the source code handed over</li>
+  </ul>
+  <div class="pf"><span class="mono" style="color:var(--fa);font-size:10px" data-i18n="pricing.quote">Quote within 1 working day</span><a class="mono" href="#contact" data-i18n="pricing.ask">Ask for a quote</a></div>
+</article>
+<article class="card"><span class="idx mono">B</span>
+  <h3 data-i18n="pricing.b.title">Product build</h3>
+  <p data-i18n="pricing.b.desc">Your first version, reviewed in the browser every week.</p>
+  <ul>
+    <li data-i18n="pricing.b.1">Web app or MVP from brief to launch</li>
+    <li data-i18n="pricing.b.2">English, Persian or bilingual interface, right-to-left included</li>
+    <li data-i18n="pricing.b.3">Weekly review in the browser</li>
+    <li data-i18n="pricing.b.4">Documentation for your next developer</li>
+  </ul>
+  <div class="pf"><span class="mono" style="color:var(--fa);font-size:10px" data-i18n="pricing.quote">Quote within 1 working day</span><a class="mono" href="#contact" data-i18n="pricing.ask">Ask for a quote</a></div>
+</article>
+<article class="card"><span class="idx mono">C</span>
+  <h3 data-i18n="pricing.c.title">Care &amp; scale</h3>
+  <p data-i18n="pricing.c.desc">Monthly upkeep so the system keeps up with you.</p>
+  <ul>
+    <li data-i18n="pricing.c.1">Monitoring and upgrades</li>
+    <li data-i18n="pricing.c.2">Small improvements every month</li>
+    <li data-i18n="pricing.c.3">Hours agreed in writing, no lock-in</li>
+    <li data-i18n="pricing.c.4">One person who knows your code</li>
+  </ul>
+  <div class="pf"><span class="mono" style="color:var(--fa);font-size:10px" data-i18n="pricing.quote">Quote within 1 working day</span><a class="mono" href="#contact" data-i18n="pricing.ask">Ask for a quote</a></div>
+</article>
+</div></div></section>
+
+<section id="about"><div class="wrap rv">
+<div class="eyebrow"><span class="dot v"></span><span data-i18n="about.eyebrow">About</span></div>
+<h2 data-i18n="about.title">One developer. One point of contact.</h2>
+<p class="lead" data-i18n="about.lead">Hextoum is run by Liam Taghizadeh, a full-stack developer. You talk to the person who writes the code, so nothing gets lost between a sales call and the build.</p>
+<div class="ab"><div class="mg cham"><div class="lt" aria-hidden="true">LT</div>
+  <b style="display:block;font-weight:500">Liam Taghizadeh</b>
+  <span class="mono" style="color:var(--mu);font-size:10px" data-i18n="about.role">Founder &amp; developer</span>
+  <p style="margin:16px 0 0;color:var(--mu);font-size:14px" data-i18n="about.bio">Python, Django, JavaScript, HTML and CSS. Builds small, useful products and keeps them running.</p>
+</div>
+<dl>
+  <dt data-i18n="about.h1">Working hours</dt>
+  <dd data-i18n="about.d1">Calls between 10:00 and 16:00 CET. Replies within one working day.</dd>
+  <dt data-i18n="about.h2">Languages</dt>
+  <dd data-i18n="about.d2">English for work. Interfaces in English and Persian, including right-to-left layouts.</dd>
+  <dt data-i18n="about.h3">Contract</dt>
+  <dd data-i18n="about.d3">Written scope and price before work starts. NDA on request. You own the code you pay for.</dd>
+  <dt data-i18n="about.h4">Proof</dt>
+  <dd data-i18n-html="about.d4">Everything under “Systems we have built” is public: <a href="https://github.com/GoldenIsland00" target="_blank" rel="noopener">github.com/GoldenIsland00</a></dd>
+  <dt data-i18n="about.h5">Location</dt>
+  <dd data-i18n="about.d5">Remote worldwide</dd>
+</dl></div>
+</div></section>
+
+<section id="contact"><div class="wrap rv ct">
+<div>
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="contact.eyebrow">Contact</span></div>
+  <h2 data-i18n="contact.title">Tell us what is eating your week.</h2>
+  <p class="lead" data-i18n="contact.lead">Send a short brief. You get a written reply within one working day, with a rough scope and timeline.</p>
+  <dl>
+    <dt data-i18n="contact.email">Email</dt>
+    <dd><a href="mailto:liam.taghizadeh@gmail.com">liam.taghizadeh@gmail.com</a></dd>
+    <dt data-i18n="contact.phone">Phone</dt>
+    <dd><a href="tel:+9925736498">+9925736498</a></dd>
+    <dt data-i18n="contact.chat">Chat</dt>
+    <dd><a href="https://t.me/+9925736498" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/9925736498" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://instagram.com/hextroum.agancy" target="_blank" rel="noopener">Instagram</a></dd>
+    <dt data-i18n="contact.code">Code</dt>
+    <dd><a href="https://github.com/GoldenIsland00" target="_blank" rel="noopener">github.com/GoldenIsland00</a></dd>
+    <dt data-i18n="contact.location">Location</dt>
+    <dd data-i18n="contact.remote">Remote worldwide</dd>
+    <dt data-i18n="contact.availability">Availability</dt>
+    <dd style="color:var(--ci)" data-i18n="contact.slots">2 build slots open for Q1</dd>
+  </dl>
+</div>
+<form id="fm" class="cham" novalidate>
+<div class="two">
+  <div class="f"><label for="n" data-i18n="form.name">Name</label><input id="n" name="name" autocomplete="name" required><span class="err" data-i18n="form.errName">Enter your name.</span></div>
+  <div class="f"><label for="e" data-i18n="form.email">Email</label><input id="e" name="email" type="email" autocomplete="email" required><span class="err" data-i18n="form.errEmail">Enter a valid email address.</span></div>
+</div>
+<div class="f"><label for="c" data-i18n="form.company">Company</label><input id="c" name="company" autocomplete="organization"></div>
+<div class="two">
+  <div class="f"><label for="p" data-i18n="form.type">Project type</label>
+    <select id="p" name="type">
+      <option value="custom" data-i18n="form.opt1">Custom software</option>
+      <option value="auto" data-i18n="form.opt2">Automation system</option>
+      <option value="admin" data-i18n="form.opt3">Admin panel</option>
+      <option value="data" data-i18n="form.opt4">Data pipeline</option>
+      <option value="ai" data-i18n="form.opt5">AI workflow</option>
+      <option value="care" data-i18n="form.opt6">Care &amp; scale</option>
+    </select>
+  </div>
+  <div class="f"><label for="b" data-i18n="form.budget">Budget range</label>
+    <select id="b" name="budget">
+      <option>Under €15k</option>
+      <option>€15k–€40k</option>
+      <option>€40k–€100k</option>
+      <option>€100k+</option>
+    </select>
+  </div>
+</div>
+<div class="f"><label for="m" data-i18n="form.message">Message</label><textarea id="m" name="message" rows="5" required></textarea><span class="err" data-i18n="form.errMsg">Describe the project in at least 10 characters.</span></div>
+<div class="hp" aria-hidden="true"><label for="w">Website</label><input id="w" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn" id="sb" type="submit" data-i18n="form.submit">Send brief</button>
+<div id="res" role="status"></div>
+</form></div></section>
+
+<section id="privacy" class="pv"><div class="wrap rv">
+<div class="eyebrow"><span class="dot"></span><span data-i18n="privacy.eyebrow">Privacy</span></div>
+<h2 data-i18n="privacy.title">Privacy policy</h2>
+<p class="lead" data-i18n="privacy.lead">Last updated 29 November 2026. Plain language, short list.</p>
+<h3 data-i18n="privacy.h1">What this site collects</h3>
+<p data-i18n="privacy.p1">Nothing by itself. There are no accounts, no analytics and no cookies. The contact form opens your email app with your message prefilled, and nothing is stored until you send that email.</p>
+<h3 data-i18n="privacy.h2">Third parties</h3>
+<p data-i18n="privacy.p2">Fonts load from Google Fonts, which receives your IP address when the page loads. No other third-party scripts run on this site.</p>
+<h3 data-i18n="privacy.h3">If you email me</h3>
+<p data-i18n="privacy.p3">I use your name, email and message only to reply and, if we work together, to run the project. I do not sell or share them.</p>
+<h3 data-i18n="privacy.h4">Your rights</h3>
+<p data-i18n-html="privacy.p4">You can ask to see, correct or delete what I hold about you at any time: <a href="mailto:liam.taghizadeh@gmail.com" style="color:var(--ci)">liam.taghizadeh@gmail.com</a>. Controller: Hextoum, run by Liam Taghizadeh.</p>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap"><div class="fg">
+<div>
+  <a class="brand" href="{{HOME}}"><b>Hextoum</b></a>
+  <p style="margin-top:14px" data-i18n="footer.tagline">Software, automation and admin systems for early-stage startups.</p>
+</div>
+<div>
+  <h4 data-i18n="footer.sections">Sections</h4>
+  <a href="#services" data-i18n="nav.services">Services</a>
+  <a href="#systems" data-i18n="nav.systems">Systems</a>
+  <a href="#work" data-i18n="nav.work">Work</a>
+  <a href="#studio" data-i18n="nav.studio">Studio</a>
+  <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+  <a href="#about" data-i18n="nav.about">About</a>
+</div>
+<div>
+  <h4 data-i18n="footer.company">Company</h4>
+  <a href="https://t.me/+9925736498" target="_blank" rel="noopener">Telegram</a>
+  <a href="https://wa.me/9925736498" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://instagram.com/hextroum.agancy" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://github.com/GoldenIsland00" target="_blank" rel="noopener">GitHub</a>
+  <a href="#contact" data-i18n="nav.cta">Start a project</a>
+  <a href="mailto:liam.taghizadeh@gmail.com">liam.taghizadeh@gmail.com</a>
+  <a href="tel:+9925736498">+9925736498</a>
+</div>
+<div>
+  <h4 data-i18n="footer.legal">Legal</h4>
+  <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+  <a href="mailto:liam.taghizadeh@gmail.com?subject=Terms%20of%20service" data-i18n="footer.terms">Terms on request</a>
+</div>
+</div><div class="copy mono">© 2026 Hextoum</div></div></footer>

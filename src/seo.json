@@ -1,0 +1,16 @@
+{
+  "en": {
+    "title": "Hextoum — Custom Software, Automation & Admin Panels",
+    "description": "Custom software, automation systems and admin panels for early-stage teams. Fixed-scope, fixed-price packages. Remote worldwide.",
+    "og": "We build systems that run themselves. Custom software, automation and admin panels for early-stage teams — fixed scope, fixed price.",
+    "locale": "en_US",
+    "name": "Hextoum"
+  },
+  "nl": {
+    "title": "Hextoum — Maatwerksoftware, automatisering & adminpanels",
+    "description": "Maatwerksoftware, automatiseringssystemen en adminpanels voor early-stage teams. Vaste scope, vaste prijs. Remote wereldwijd.",
+    "og": "Wij bouwen systemen die zichzelf runnen. Maatwerksoftware, automatisering en adminpanels voor early-stage teams — vaste scope, vaste prijs.",
+    "locale": "nl_NL",
+    "name": "Hextoum"
+  }
+}
